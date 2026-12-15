@@ -35,17 +35,20 @@ func parsePackage(data string) (int, time.Duration, error) {
 	if err != nil {
 		return 0, 0, fmt.Errorf("ошибка парсинга продолжительности: %w", err)
 	}
+	if duration <= 0 {
+		return 0, 0, errors.New("продолжительность должна быть больше 0")
+	}
 
 	return steps, duration, nil
 }
 func DayActionInfo(data string, weight, height float64) string {
 	steps, duration, err := parsePackage(data)
 	if err != nil {
-		return fmt.Sprintf("Ошибка: %v", err)
+		return ""
 	}
 
 	if steps <= 0 {
-		return "Ошибка: количество шагов должно быть больше 0"
+		return ""
 	}
 	distanceMetrs := float64(steps) * stepLength
 	distanceKm := distanceMetrs / mInKm
@@ -54,5 +57,5 @@ func DayActionInfo(data string, weight, height float64) string {
 		return fmt.Sprintf("Ошибка: %v", err)
 	}
 
-	return fmt.Sprintf("Количество шагов: %d.\nДистанция составила : %.2f км.\nВы сожгли %.2f ккал.\n", steps, distanceKm, calories)
+	return fmt.Sprintf("Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.\n", steps, distanceKm, calories)
 }
